@@ -13,15 +13,26 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 app.use(express.static(join(__dirname, "../client")));
 const dataJsonPath = join(__dirname, "data.json");
 
-async function showWholeInventory(path) {
+async function getAllProducts(path) {
   const rawData = await readFile(path);
   const data = JSON.parse(rawData);
   return data;
 }
 
 app.get("/all", async (req, res) => {
-  const inventory = await showWholeInventory(dataJsonPath);
+  const inventory = await getAllProducts(dataJsonPath);
   res.send(inventory);
+});
+
+async function getAvailableProducts() {
+  const inventory = await getAllProducts(dataJsonPath);
+  const availableProducts = inventory.filter(product => product.stock === "In Stock");
+  return availableProducts;
+}
+
+app.get("/stock", async (req, res) => {
+  const inStock = await getAvailableProducts();
+  res.send(inStock);
 });
 
 //if items there are no Items in the category, RETURN NULL!
@@ -78,6 +89,18 @@ app.post(`/api/inventory`, async (req, res) => {
   await addItem(item, dataJsonPath);
 
   res.status(201);
+});
+
+app.get("/shopping-cart", (req, res) => {
+  res.sendFile(join(__dirname, "../client/shoppingcart.html"));
+});
+
+app.get("/api/editor", (req, res) => {
+  res.sendFile(join(__dirname, "../client/editor.html"));
+});
+
+app.get("/", (req, res) => {
+  res.sendFile(join(__dirname, "../client/index.html"));
 });
 
 app.listen(PORT, () => {
