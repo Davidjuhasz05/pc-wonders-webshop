@@ -72,7 +72,7 @@ async function addItem(item, path) {
   // adding ID has to happen here, its the only way to make sure its unique
 }
 
-app.post(`/api/edit`, async (req, res) => {
+app.post(`/api/inventory`, async (req, res) => {
   const item = req.body;
   // addItem is empty
   await addItem(item, dataJsonPath);
