@@ -21,6 +21,7 @@ app.use(express.json());
 const __dirname = dirname(fileURLToPath(import.meta.url));
 app.use(express.static(join(__dirname, "../client")));
 const dataJsonPath = join(__dirname, "data.json");
+const cartJsonPath = join(__dirname, "cart.json");
 
 app.get("/shopping-cart", (req, res) => {
   res.sendFile(join(__dirname, "../client/shoppingcart.html"));
@@ -37,6 +38,11 @@ app.get("/", (req, res) => {
 app.get("/all", async (req, res) => {
   const inventory = await getAllProducts(dataJsonPath);
   res.send(inventory);
+});
+
+app.get("/cart", async (req, res) => {
+  const cart = await getAllProducts(cartJsonPath);
+  res.send(cart);
 });
 
 app.get("/stock", async (req, res) => {
@@ -96,13 +102,20 @@ app.post(`/api/inventory`, async (req, res) => {
   res.status(201);
 });
 
+app.post(`/api/cart`, async (req, res) => {
+  const item = req.body;
+  await addItem(item, cartJsonPath);
+
+  res.status(201);
+});
+
 app.patch(`/api/inventory/:id`, async (req, res) => {
   const id = parseInt(req.params.id);
   const newData = req.body;
   const updateItem = await updateItemData(id, newData, dataJsonPath);
   if (!updateItem) {
     res.status(404);
-    res.send({ error: `Item with ID: ${id} can not found.` });
+    res.send({ error: `Item with ID: ${id} can not be found.` });
     return;
   }
   res.json(updateItem);
@@ -113,7 +126,18 @@ app.delete(`/api/inventory/:id`, async (req, res) => {
   const deletedItem = await deleteItem(id, dataJsonPath);
   if (!deletedItem) {
     res.status(404);
-    res.send({ error: `Item with ID: ${id} can not found.` });
+    res.send({ error: `Item with ID: ${id} can not be found.` });
+    return;
+  }
+  res.status(204).send();
+});
+
+app.delete(`/api/cart/:id`, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const deletedItem = await deleteItem(id, cartJsonPath);
+  if (!deletedItem) {
+    res.status(404);
+    res.send({ error: `Item with ID: ${id} can not be found in cart.` });
     return;
   }
   res.status(204).send();
