@@ -1,17 +1,102 @@
 [
   {
+    "id": 0,
+    "name": "AMD Ryzen 5 5600X",
+    "price": 125,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "CPU",
+      "AMD"
+    ]
+  },
+  {
     "id": 1,
     "name": "Intel Core i5-14600K",
     "price": 225,
+    "stock": "Out of Stock",
+    "categories": [
+      "Hardware",
+      "CPU",
+      "Intel"
+    ]
+  },
+  {
+    "id": 2,
+    "name": "NVIDIA GeForce RTX 3060",
+    "price": 349,
     "stock": "In Stock",
-    "categories": "Hardware,CPU,Intel"
+    "categories": [
+      "Hardware",
+      "GPU",
+      "NVIDIA"
+    ]
+  },
+  {
+    "id": 3,
+    "name": "AMD Radeon RX 6700 XT",
+    "price": 479,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "GPU",
+      "AMD"
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Corsair Vengeance LPX 16GB (2 x 8GB) DDR4-3200",
+    "price": 72,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "RAM",
+      "Corsair"
+    ]
+  },
+  {
+    "id": 5,
+    "name": "G.Skill Trident Z RGB 32GB (2 x 16GB) DDR4-3600",
+    "price": 149,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "RAM",
+      "G.Skill"
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Samsung 970 EVO Plus 1TB NVMe SSD",
+    "price": 69,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "Storage",
+      "Samsung"
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Western Digital Blue 4TB HDD",
+    "price": 89,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "Storage",
+      "Western Digital"
+    ]
   },
   {
     "id": 8,
     "name": "ASUS ROG Strix B550-F Gaming Motherboard",
-    "price": 100,
+    "price": 179,
     "stock": "In Stock",
-    "categories": "Hardware,Motherboard,ASUS"
+    "categories": [
+      "Hardware",
+      "Motherboard",
+      "ASUS"
+    ]
   },
   {
     "id": 9,
@@ -27,23 +112,35 @@
   {
     "id": 10,
     "name": "EVGA 850W Gold Power Supply",
-    "price": "0",
+    "price": 129,
     "stock": "In Stock",
-    "categories": "Hardware,Power Supply,EVGA"
+    "categories": [
+      "Hardware",
+      "Power Supply",
+      "EVGA"
+    ]
   },
   {
     "id": 11,
     "name": "Corsair RM750x 750W Power Supply",
-    "price": "0",
+    "price": 109,
     "stock": "In Stock",
-    "categories": "Hardware,Power Supply,Corsair"
+    "categories": [
+      "Hardware",
+      "Power Supply",
+      "Corsair"
+    ]
   },
   {
     "id": 12,
     "name": "NZXT H510 Mid Tower Case",
-    "price": "0",
+    "price": 79,
     "stock": "In Stock",
-    "categories": "Hardware,Case,NZXT"
+    "categories": [
+      "Hardware",
+      "Case",
+      "NZXT"
+    ]
   },
   {
     "id": 13,
