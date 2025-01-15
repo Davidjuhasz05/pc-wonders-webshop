@@ -4,13 +4,14 @@ import { fileURLToPath } from "node:url";
 import { readFile, writeFile } from "node:fs/promises";
 import { json } from "node:stream/consumers";
 
-import { showWholeInventory } from "./businessLogic.js";
+import { getAllProducts } from "./businessLogic.js";
 import { findItemsByCategory } from "./businessLogic.js";
 import { findItemsById } from "./businessLogic.js";
 import { addItem } from "./businessLogic.js";
 import { updateItemData } from "./businessLogic.js";
 import { buying } from "./businessLogic.js";
 import { deleteItem } from "./businessLogic.js";
+import { getAvailableProducts } from "./businessLogic.js";
 
 const PORT = 8080;
 
@@ -21,9 +22,33 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 app.use(express.static(join(__dirname, "../client")));
 const dataJsonPath = join(__dirname, "data.json");
 
+app.get("/shopping-cart", (req, res) => {
+  res.sendFile(join(__dirname, "../client/shoppingcart.html"));
+});
+
+app.get("/api/editor", (req, res) => {
+  res.sendFile(join(__dirname, "../client/editor.html"));
+});
+
+app.get("/", (req, res) => {
+  res.sendFile(join(__dirname, "../client/index.html"));
+});
+
 app.get("/all", async (req, res) => {
-  const inventory = await showWholeInventory(dataJsonPath);
+  const inventory = await getAllProducts(dataJsonPath);
   res.send(inventory);
+});
+
+app.get("/stock", async (req, res) => {
+  const inStock = await getAvailableProducts(dataJsonPath);
+  if (!inStock) {
+    res.status(404);
+    res.send({
+      error: "Everything is out of stock!",
+    });
+  } else {
+    res.json(inStock);
+  }
 });
 
 app.get("/category/:category", async (req, res) => {
@@ -58,13 +83,15 @@ app.get("/item/:id", async (req, res) => {
 
 app.patch(`/buy/:id`, async (req, res) => {
   const id = parseInt(req.params.id);
-const amount=parseInt(req.body);
-const afterBuy= await buying(id,amount, dataJsonPath);
-if (!afterBuy) {
-  res.send({ error: `We are sorry, there is not enough products in stock. Please try again latter` });
-  return;
-}
-res.json(afterBuy);
+  const amount = parseInt(req.body);
+  const afterBuy = await buying(id, amount, dataJsonPath);
+  if (!afterBuy) {
+    res.send({
+      error: `We are sorry, there is not enough products in stock. Please try again latter`,
+    });
+    return;
+  }
+  res.json(afterBuy);
 });
 
 app.post(`/api/inventory`, async (req, res) => {
@@ -92,7 +119,7 @@ app.delete(`/api/inventory/:id`, async (req, res) => {
   const deletedItem = await deleteItem(id, dataJsonPath);
   if (!deletedItem) {
     res.status(404);
-    res.send({ error: `Item with ID: ${id} can not found.`});
+    res.send({ error: `Item with ID: ${id} can not found.` });
     return;
   }
   res.status(204);
