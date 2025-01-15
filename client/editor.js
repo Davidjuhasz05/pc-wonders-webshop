@@ -1,6 +1,6 @@
 
 async function getInventory() {
-  const productsData = await fetch("/stock");
+  const productsData = await fetch("/all");
   const products = await productsData.json();
   return products;
 }
@@ -68,13 +68,14 @@ const reqBody=JSON.stringify(item);
 async function submitItemChanges(keys, textFields) {
   let itemData = {};
   for (let i = 0; i < keys.length; i++) {
-    const data = textFields[i].value;
+    let data = textFields[i].value;
+    if(keys[i] === "id" || keys[i] === "price") data = parseInt(data);
     itemData[keys[i]] = data;
   }
-  updateChangeToItem(itemData);
+  await updateChangeToItem(itemData);
 }
 
-function editItem(item, div) {
+async function editItem(item, div) {
   div.innerText = "";
   const submitButton = createButton("Submit!", div);
   const keys = [];
@@ -84,7 +85,7 @@ function editItem(item, div) {
     textFields.push(createEditField(key, item[key], div));
   }
   submitButton.addEventListener("click", async () => {
-    submitItemChanges(keys, textFields);
+    await submitItemChanges(keys, textFields);
     reloadInventory();
   });
 }
@@ -96,7 +97,7 @@ async function deleteElement(item) {
   reloadInventory();
 }
 
-function showItem(item) {
+async function showItem(item) {
   const inventoryDiv = document.getElementById("inventory");
   const itemDiv = createItemDiv(inventoryDiv, item.id);
   const editButton = createButton("Edit", itemDiv);
@@ -104,11 +105,11 @@ function showItem(item) {
   const itemInfo = document.createElement("ul");
   itemDiv.appendChild(itemInfo);
   fillItemInfoList(item, itemInfo);
-  editButton.addEventListener("click", () => {
-    editItem(item, itemDiv);
+  editButton.addEventListener("click", async () => {
+    await editItem(item, itemDiv);
   });
-  deleteButton.addEventListener("click", () => {
-    deleteElement(item);
+  deleteButton.addEventListener("click", async () => {
+    await deleteElement(item);
   });
 }
 
@@ -117,8 +118,8 @@ async function showInventory() {
   inventoryDiv.id = "inventory";
   document.getElementById("root").appendChild(inventoryDiv);
   const products = await getInventory();
-  products.forEach((item) => {
-    showItem(item);
+  products.forEach(async (item) => {
+    await showItem(item);
   });
 }
 

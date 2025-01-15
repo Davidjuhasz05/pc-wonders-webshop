@@ -3,17 +3,13 @@
     "id": 1,
     "name": "Intel Core i5-14600K",
     "price": 225,
-    "stock": "Out of Stock",
-    "categories": [
-      "Hardware",
-      "CPU",
-      "Intel"
-    ]
+    "stock": "In Stock",
+    "categories": "Hardware,CPU,Intel"
   },
   {
-    "id": "8",
+    "id": 8,
     "name": "ASUS ROG Strix B550-F Gaming Motherboard",
-    "price": "0",
+    "price": 100,
     "stock": "In Stock",
     "categories": "Hardware,Motherboard,ASUS"
   },
@@ -29,21 +25,21 @@
     ]
   },
   {
-    "id": "10",
+    "id": 10,
     "name": "EVGA 850W Gold Power Supply",
     "price": "0",
     "stock": "In Stock",
     "categories": "Hardware,Power Supply,EVGA"
   },
   {
-    "id": "11",
+    "id": 11,
     "name": "Corsair RM750x 750W Power Supply",
     "price": "0",
     "stock": "In Stock",
     "categories": "Hardware,Power Supply,Corsair"
   },
   {
-    "id": "12",
+    "id": 12,
     "name": "NZXT H510 Mid Tower Case",
     "price": "0",
     "stock": "In Stock",
