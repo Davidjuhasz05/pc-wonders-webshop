@@ -4,6 +4,14 @@ import { fileURLToPath } from "node:url";
 import { readFile, writeFile } from "node:fs/promises";
 import { json } from "node:stream/consumers";
 
+import { showWholeInventory } from "./businessLogic.js";
+import { findItemsByCategory } from "./businessLogic.js";
+import { findItemsById } from "./businessLogic.js";
+import { addItem } from "./businessLogic.js";
+import { updateItemData } from "./businessLogic.js";
+import { buying } from "./businessLogic.js";
+import { deleteItem } from "./businessLogic.js";
+
 const PORT = 8080;
 
 const app = express();
@@ -13,23 +21,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 app.use(express.static(join(__dirname, "../client")));
 const dataJsonPath = join(__dirname, "data.json");
 
-async function showWholeInventory(path) {
-  const rawData = await readFile(path);
-  const data = JSON.parse(rawData);
-  return data;
-}
-
 app.get("/all", async (req, res) => {
   const inventory = await showWholeInventory(dataJsonPath);
   res.send(inventory);
 });
-
-//if items there are no Items in the category, RETURN NULL!
-async function findItemsByCategory(path) {
-  const items = null;
-
-  return items;
-}
 
 app.get("/category/:category", async (req, res) => {
   const category = req.params.category;
@@ -46,13 +41,6 @@ app.get("/category/:category", async (req, res) => {
   }
 });
 
-//if  there is no Item in with this id, RETURN NULL!
-async function findItemsById(path) {
-  const items = null;
-
-  return items;
-}
-
 app.get("/item/:id", async (req, res) => {
   const id = parseInt(req.params.id);
   //findItemsById function is empty
@@ -68,9 +56,16 @@ app.get("/item/:id", async (req, res) => {
   }
 });
 
-async function addItem(item, path) {
-  // adding ID has to happen here, its the only way to make sure its unique
+app.patch(`/buy/:id`, async (req, res) => {
+  const id = parseInt(req.params.id);
+const amount=parseInt(req.body);
+const afterBuy= await buying(id,amount, dataJsonPath);
+if (!afterBuy) {
+  res.send({ error: `We are sorry, there is not enough products in stock. Please try again latter` });
+  return;
 }
+res.json(afterBuy);
+});
 
 app.post(`/api/inventory`, async (req, res) => {
   const item = req.body;
@@ -78,6 +73,30 @@ app.post(`/api/inventory`, async (req, res) => {
   await addItem(item, dataJsonPath);
 
   res.status(201);
+});
+
+app.patch(`/api/inventory/:id`, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const newData = req.body;
+  const updateItem = await updateItemData(id, newData, dataJsonPath);
+  if (!updateItem) {
+    res.status(404);
+    res.send({ error: `Item with ID: ${id} can not found.` });
+    return;
+  }
+  res.json(updateItem);
+});
+
+app.delete(`/api/inventory/:id`, async (req, res) => {
+  const id = parseInt(req.params.id);
+  const deletedItem = await deleteItem(id, dataJsonPath);
+  if (!deletedItem) {
+    res.status(404);
+    res.send({ error: `Item with ID: ${id} can not found.`});
+    return;
+  }
+  res.status(204);
+  res.json(); //this is needed, otherwise status code is not sent
 });
 
 app.listen(PORT, () => {
