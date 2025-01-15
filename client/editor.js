@@ -70,6 +70,7 @@ async function submitItemChanges(keys, textFields) {
   for (let i = 0; i < keys.length; i++) {
     let data = textFields[i].value;
     if(keys[i] === "id" || keys[i] === "price") data = parseInt(data);
+    if(keys[i] === "categories") data = data.split(",");
     itemData[keys[i]] = data;
   }
   await updateChangeToItem(itemData);
