@@ -127,4 +127,4 @@ function main() {
   showInventory();
 }
 
-window.addEventListener("load", main);
+main();
