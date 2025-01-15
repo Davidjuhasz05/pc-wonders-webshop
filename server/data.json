@@ -1,156 +1,151 @@
 [
-    {
-        "id": 0,
-        "name": "AMD Ryzen 5 5600X",
-        "price": 126,
-        "stock": "In Stock",
-        "categories": ["Hardware", "CPU", "AMD"]
-    },
-    {
-        "id": 1,
-        "name": "Intel Core i5-14600K",
-        "price": 225,
-        "stock": "Out of Stock",
-        "categories": ["Hardware", "CPU", "Intel"]
-    },
-    {
-        "id": 2,
-        "name": "NVIDIA GeForce RTX 3060",
-        "price": 349,
-        "stock": "In Stock",
-        "categories": ["Hardware", "GPU", "NVIDIA"]
-    },
-    {
-        "id": 3,
-        "name": "AMD Radeon RX 6700 XT",
-        "price": 479,
-        "stock": "In Stock",
-        "categories": ["Hardware", "GPU", "AMD"]
-    },
-    {
-        "id": 4,
-        "name": "Corsair Vengeance LPX 16GB (2 x 8GB) DDR4-3200",
-        "price": 72,
-        "stock": "In Stock",
-        "categories": ["Hardware", "RAM", "Corsair"]
-    },
-    {
-        "id": 5,
-        "name": "G.Skill Trident Z RGB 32GB (2 x 16GB) DDR4-3600",
-        "price": 149,
-        "stock": "In Stock",
-        "categories": ["Hardware", "RAM", "G.Skill"]
-    },
-    {
-        "id": 6,
-        "name": "Samsung 970 EVO Plus 1TB NVMe SSD",
-        "price": 69,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Storage", "Samsung"]
-    },
-    {
-        "id": 7,
-        "name": "Western Digital Blue 4TB HDD",
-        "price": 89,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Storage", "Western Digital"]
-    },
-    {
-        "id": 8,
-        "name": "ASUS ROG Strix B550-F Gaming Motherboard",
-        "price": 179,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Motherboard", "ASUS"]
-    },
-    {
-        "id": 9,
-        "name": "MSI MPG Z690 Edge WiFi DDR5 Motherboard",
-        "price": 289,
-        "stock": "Out of Stock",
-        "categories": ["Hardware", "Motherboard", "MSI"]
-    },
-    {
-        "id": 10,
-        "name": "EVGA 850W Gold Power Supply",
-        "price": 129,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Power Supply", "EVGA"]
-    },
-    {
-        "id": 11,
-        "name": "Corsair RM750x 750W Power Supply",
-        "price": 109,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Power Supply", "Corsair"]
-    },
-    {
-        "id": 12,
-        "name": "NZXT H510 Mid Tower Case",
-        "price": 79,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Case", "NZXT"]
-    },
-    {
-        "id": 13,
-        "name": "Lian Li PC-O11 Dynamic ATX Case",
-        "price": 139,
-        "stock": "Out of Stock",
-        "categories": ["Hardware", "Case", "Lian Li"]
-    },
-    {
-        "id": 14,
-        "name": "Noctua NH-D15 CPU Cooler",
-        "price": 99,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Cooling", "Noctua"]
-    },
-    {
-        "id": 15,
-        "name": "Cooler Master Hyper 212 Black Edition",
-        "price": 45,
-        "stock": "In Stock",
-        "categories": ["Hardware", "Cooling", "Cooler Master"]
-    },
-    {
-        "id": 16,
-        "name": "Kingston Fury Beast 16GB (2 x 8GB) DDR4-3200",
-        "price": 65,
-        "stock": "In Stock",
-        "categories": ["Hardware", "RAM", "Kingston"]
-    },
-    {
-        "id": 17,
-        "name": "Crucial Ballistix 32GB (2 x 16GB) DDR4-3200",
-        "price": 145,
-        "stock": "Out of Stock",
-        "categories": ["Hardware", "RAM", "Crucial"]
-    },
-    {
-        "id": 18,
-        "name": "Intel Core i7-13700K",
-        "price": 399,
-        "stock": "In Stock",
-        "categories": ["Hardware", "CPU", "Intel"]
-    },
-    {
-        "id": 19,
-        "name": "AMD Ryzen 9 7950X",
-        "price": 699,
-        "stock": "In Stock",
-        "categories": ["Hardware", "CPU", "AMD"]
-    },
-    {
-        "id": 20,
-        "name": "NVIDIA GeForce RTX 4080",
-        "price": 1199,
-        "stock": "In Stock",
-        "categories": ["Hardware", "GPU", "NVIDIA"]
-    },
-    {
-        "id": 21,
-        "name": "AMD Radeon RX 7900 XT",
-        "price": 899,
-        "stock": "Out of Stock",
-        "categories": ["Hardware", "GPU", "AMD"]
-    }
+  {
+    "id": 1,
+    "name": "Intel Core i5-14600K",
+    "price": 225,
+    "stock": "Out of Stock",
+    "categories": [
+      "Hardware",
+      "CPU",
+      "Intel"
+    ]
+  },
+  {
+    "id": "8",
+    "name": "ASUS ROG Strix B550-F Gaming Motherboard",
+    "price": "0",
+    "stock": "In Stock",
+    "categories": "Hardware,Motherboard,ASUS"
+  },
+  {
+    "id": 9,
+    "name": "MSI MPG Z690 Edge WiFi DDR5 Motherboard",
+    "price": 289,
+    "stock": "Out of Stock",
+    "categories": [
+      "Hardware",
+      "Motherboard",
+      "MSI"
+    ]
+  },
+  {
+    "id": "10",
+    "name": "EVGA 850W Gold Power Supply",
+    "price": "0",
+    "stock": "In Stock",
+    "categories": "Hardware,Power Supply,EVGA"
+  },
+  {
+    "id": "11",
+    "name": "Corsair RM750x 750W Power Supply",
+    "price": "0",
+    "stock": "In Stock",
+    "categories": "Hardware,Power Supply,Corsair"
+  },
+  {
+    "id": "12",
+    "name": "NZXT H510 Mid Tower Case",
+    "price": "0",
+    "stock": "In Stock",
+    "categories": "Hardware,Case,NZXT"
+  },
+  {
+    "id": 13,
+    "name": "Lian Li PC-O11 Dynamic ATX Case",
+    "price": 139,
+    "stock": "Out of Stock",
+    "categories": [
+      "Hardware",
+      "Case",
+      "Lian Li"
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Noctua NH-D15 CPU Cooler",
+    "price": 99,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "Cooling",
+      "Noctua"
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Cooler Master Hyper 212 Black Edition",
+    "price": 45,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "Cooling",
+      "Cooler Master"
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Kingston Fury Beast 16GB (2 x 8GB) DDR4-3200",
+    "price": 65,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "RAM",
+      "Kingston"
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Crucial Ballistix 32GB (2 x 16GB) DDR4-3200",
+    "price": 145,
+    "stock": "Out of Stock",
+    "categories": [
+      "Hardware",
+      "RAM",
+      "Crucial"
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Intel Core i7-13700K",
+    "price": 399,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "CPU",
+      "Intel"
+    ]
+  },
+  {
+    "id": 19,
+    "name": "AMD Ryzen 9 7950X",
+    "price": 699,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "CPU",
+      "AMD"
+    ]
+  },
+  {
+    "id": 20,
+    "name": "NVIDIA GeForce RTX 4080",
+    "price": 1199,
+    "stock": "In Stock",
+    "categories": [
+      "Hardware",
+      "GPU",
+      "NVIDIA"
+    ]
+  },
+  {
+    "id": 21,
+    "name": "AMD Radeon RX 7900 XT",
+    "price": 899,
+    "stock": "Out of Stock",
+    "categories": [
+      "Hardware",
+      "GPU",
+      "AMD"
+    ]
+  }
 ]
