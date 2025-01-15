@@ -15,36 +15,81 @@ export async function getAvailableProducts(path) {
   return availableProducts;
 }
 
-//if items there are no Items in the category, RETURN NULL!
-export async function findItemsByCategory(path) {
-  const items = null;
+export async function findItemsByCategory(category, path) {
+  const rawData = await readFile(path);
+  const data = JSON.parse(rawData);
+  const items = data.filter(item => item.categories.includes(category));
 
-  return items;
+  return items.length === 0 ? null : items;
 }
 
-export async function buying(id, amount, path) {
-  // if amount exceeds invenotry amount, return null
+export async function buying(id, path) {
+  const rawData = await readFile(path);
+  const data = JSON.parse(rawData);
+  const product = data.find(item => item.id === id);
+  if(!product){
+    return null;
+  }
 
-  return null;
+  return product.stock === "In Stock" ? product : null;
 }
 
-//if  there is no Item in with this id, RETURN NULL!
-export async function findItemsById(path) {
-  const items = null;
+export async function findItemById(id, path) {
+  const rawData = await readFile(path);
+  const data = JSON.parse(rawData);
+  const product = data.find(item => item.id === id);
 
-  return items;
+  return product === undefined ? null : product;
+}
+
+const generateUniqueId = (products) => {
+  const productIds = products.map(product => product.id);
+  let newId = 0;
+  while (productIds.includes(newId)) {
+      newId++;
+  }
+
+  return newId;
 }
 
 export async function addItem(item, path) {
-  // adding ID has to happen here, its the only way to make sure its unique
+  const rawData = await readFile(path);
+  const data = JSON.parse(rawData);
+  const id = generateUniqueId(data);
+  const newProduct = Object.assign({id: id}, item);
+
+  data.push(newProduct);
+  data.sort((a, b) => a.id - b.id);
+
+  const contentToSave = JSON.stringify(data, null, 2);
+  await writeFile(path, contentToSave);
 }
 
 export async function updateItemData(id, newUserData, path) {
-  // if no item is found with this id, return null;
-  return null;
+  const rawData = await readFile(path);
+  const data = JSON.parse(rawData);
+  const product = data.find(item => item.id === id);
+  if(!product){
+    return null;
+  }
+
+  const updatedProduct = Object.assign(product, newUserData);
+  const updatedData = data.map(product => product.id === id ? updatedProduct : product);
+  const contentToSave = JSON.stringify(updatedData, null, 2);
+  await writeFile(path, contentToSave);
+
+  return updatedProduct;
 }
 
 export async function deleteItem(id, path) {
-  // if no item is found with this id, return null;
-  return null;
+  const rawData = await readFile(path);
+  const data = JSON.parse(rawData);
+  const product = data.find(item => item.id === id);
+  if(!product){
+    return null;
+  }
+
+  data.splice(data.indexOf(product), 1);
+  const contentToSave = JSON.stringify(data, null, 2);
+  await writeFile(path, contentToSave);
 }

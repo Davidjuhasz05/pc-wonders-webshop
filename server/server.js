@@ -6,7 +6,7 @@ import { json } from "node:stream/consumers";
 
 import { getAllProducts } from "./businessLogic.js";
 import { findItemsByCategory } from "./businessLogic.js";
-import { findItemsById } from "./businessLogic.js";
+import { findItemById } from "./businessLogic.js";
 import { addItem } from "./businessLogic.js";
 import { updateItemData } from "./businessLogic.js";
 import { buying } from "./businessLogic.js";
@@ -53,9 +53,7 @@ app.get("/stock", async (req, res) => {
 
 app.get("/category/:category", async (req, res) => {
   const category = req.params.category;
-  //findItemsByCategory function is empty
-  const items = await findItemsByCategory(dataJsonPath);
-  // if items can not be found, null is returned, and will send a 404 status code
+  const items = await findItemsByCategory(category, dataJsonPath);
   if (!items) {
     res.status(404);
     res.send({
@@ -68,9 +66,7 @@ app.get("/category/:category", async (req, res) => {
 
 app.get("/item/:id", async (req, res) => {
   const id = parseInt(req.params.id);
-  //findItemsById function is empty
-  const item = await findItemsById(dataJsonPath);
-  // if item can not be found, null is returned, and will send a 404 status code
+  const item = await findItemById(id, dataJsonPath);
   if (!item) {
     res.status(404);
     res.send({
@@ -81,10 +77,9 @@ app.get("/item/:id", async (req, res) => {
   }
 });
 
-app.patch(`/buy/:id`, async (req, res) => {
+app.get(`/buy/:id`, async (req, res) => {
   const id = parseInt(req.params.id);
-  const amount = parseInt(req.body);
-  const afterBuy = await buying(id, amount, dataJsonPath);
+  const afterBuy = await buying(id, dataJsonPath);
   if (!afterBuy) {
     res.send({
       error: `We are sorry, there is not enough products in stock. Please try again latter`,
@@ -96,7 +91,6 @@ app.patch(`/buy/:id`, async (req, res) => {
 
 app.post(`/api/inventory`, async (req, res) => {
   const item = req.body;
-  // addItem is empty
   await addItem(item, dataJsonPath);
 
   res.status(201);
@@ -122,8 +116,7 @@ app.delete(`/api/inventory/:id`, async (req, res) => {
     res.send({ error: `Item with ID: ${id} can not found.` });
     return;
   }
-  res.status(204);
-  res.json(); //this is needed, otherwise status code is not sent
+  res.status(204).send();
 });
 
 app.listen(PORT, () => {
