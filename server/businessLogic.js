@@ -89,7 +89,14 @@ export async function deleteItem(id, path) {
     return null;
   }
 
-  data.splice(data.indexOf(product), 1);
+  const deletedItem = data.splice(data.indexOf(product), 1);
   const contentToSave = JSON.stringify(data, null, 2);
+  await writeFile(path, contentToSave);
+
+  return deletedItem;
+}
+
+export async function clearCart(path) {
+  const contentToSave = JSON.stringify([], null, 2);
   await writeFile(path, contentToSave);
 }

@@ -12,6 +12,7 @@ import { updateItemData } from "./businessLogic.js";
 import { buying } from "./businessLogic.js";
 import { deleteItem } from "./businessLogic.js";
 import { getAvailableProducts } from "./businessLogic.js";
+import { clearCart } from "./businessLogic.js";
 
 const PORT = 8080;
 
@@ -22,6 +23,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 app.use(express.static(join(__dirname, "../client")));
 const dataJsonPath = join(__dirname, "data.json");
 const cartJsonPath = join(__dirname, "cart.json");
+const orderJsonPath = join(__dirname, "orders.json");
 
 app.get("/shopping-cart", (req, res) => {
   res.sendFile(join(__dirname, "../client/shoppingcart.html"));
@@ -99,14 +101,21 @@ app.post(`/api/inventory`, async (req, res) => {
   const item = req.body;
   await addItem(item, dataJsonPath);
 
-  res.status(201);
+  res.status(201).send();
 });
 
 app.post(`/api/cart`, async (req, res) => {
   const item = req.body;
   await addItem(item, cartJsonPath);
 
-  res.status(201);
+  res.status(201).send();
+});
+
+app.post(`/api/order`, async (req, res) => {
+  const order = req.body;
+  await addItem(order, orderJsonPath);
+
+  res.status(201).send();
 });
 
 app.patch(`/api/inventory/:id`, async (req, res) => {
@@ -140,6 +149,12 @@ app.delete(`/api/cart/:id`, async (req, res) => {
     res.send({ error: `Item with ID: ${id} can not be found in cart.` });
     return;
   }
+  res.status(204).send();
+});
+
+app.delete(`/cart/clear`, async (req, res) => {
+  await clearCart(cartJsonPath);
+
   res.status(204).send();
 });
 
