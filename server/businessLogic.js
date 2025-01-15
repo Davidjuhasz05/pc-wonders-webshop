@@ -42,7 +42,7 @@ export async function findItemById(id, path) {
   return product === undefined ? null : product;
 }
 
-const generateUniqueId = (products) => {
+export function generateUniqueId(products) {
   const productIds = products.map(product => product.id);
   let newId = 0;
   while (productIds.includes(newId)) {
