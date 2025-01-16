@@ -29,7 +29,7 @@ app.get("/shopping-cart", (req, res) => {
   res.sendFile(join(__dirname, "../client/shoppingcart.html"));
 });
 
-app.get("/api/editor", (req, res) => {
+app.get("/editor", (req, res) => {
   res.sendFile(join(__dirname, "../client/editor.html"));
 });
 
