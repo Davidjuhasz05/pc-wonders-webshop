@@ -27,9 +27,9 @@ function fillItemInfoList(item, parent) {
   }
 }
 
-function reloadInventory() {
+function reloadInventory(products) {
   document.getElementById("inventory").remove();
-  showInventory();
+  showInventory(products);
 }
 
 function createEditField(key, value, div) {
@@ -87,7 +87,8 @@ async function editItem(item, div) {
   }
   submitButton.addEventListener("click", async () => {
     await submitItemChanges(keys, textFields);
-    reloadInventory();
+    const products = await getInventory();
+    reloadInventory(products);
   });
 }
 
@@ -95,7 +96,8 @@ async function deleteElement(item) {
   const httpResponse = await fetch(`/api/inventory/${item.id}`, {
     method: "DELETE",
   });
-  reloadInventory();
+  const products = await getInventory();
+  reloadInventory(products);
 }
 
 async function showItem(item) {
@@ -114,18 +116,28 @@ async function showItem(item) {
   });
 }
 
-async function showInventory() {
+async function showInventory(products) {
   const inventoryDiv = document.createElement("div");
   inventoryDiv.id = "inventory";
   document.getElementById("root").appendChild(inventoryDiv);
-  const products = await getInventory();
   products.forEach(async (item) => {
     await showItem(item);
   });
 }
 
-function main() {
-  showInventory();
+async function handleSearchButton() {
+  const search = document.getElementById("searchInput").value.toLowerCase();
+  const products = await getInventory();
+  const filteredProducts = products.filter(product => product.name.toLowerCase().includes(search));
+  reloadInventory(filteredProducts);
+}
+
+async function main() {
+  const products = await getInventory();
+  const searchButton = document.getElementById("searchButton");
+  searchButton.addEventListener("click", handleSearchButton);
+
+  showInventory(products);
 }
 
 main();
