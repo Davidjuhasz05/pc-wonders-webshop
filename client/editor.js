@@ -5,6 +5,25 @@ async function getInventory() {
   return products;
 }
 
+const createNewProductForm = () => `
+  <div id="newProductFormDiv">
+    <h2>Add new product:</h2>
+    <form id="newProductForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name"><br><br>
+      <label for="price">Price:</label>
+      <input type="number" id="price" name="price"><br><br>
+      <label for="stock">Stock:</label>
+      <input type="text" id="stock" name="stock">
+      <p>("In Stock"/"Out of Stock")</p>
+      <label for="category">Categories:</label>
+      <input type="text" id="category" name="category">
+      <p>separate categories with commas (AMD,CPU,...)</p>
+      <input type="submit" value="Add">
+    </form>
+  </div>
+`
+
 function createButton(text, parent) {
   const but = document.createElement("button");
   parent.appendChild(but);
@@ -62,6 +81,16 @@ const reqBody=JSON.stringify(item);
       "Content-Type": "application/json",
     },
     body: reqBody,
+  });
+}
+
+async function postNewProduct(newProduct) {
+  await fetch("/api/inventory", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(newProduct)
   });
 }
 
@@ -132,10 +161,42 @@ async function handleSearchButton() {
   reloadInventory(filteredProducts);
 }
 
+async function handleProductButton() {
+  if(document.getElementById("newProductFormDiv")) document.getElementById("newProductFormDiv").remove();
+  document.getElementById("inventory").insertAdjacentHTML("beforebegin", createNewProductForm());
+  const newProductForm = document.getElementById("newProductForm");
+  newProductForm.addEventListener("submit", handleNewProductSubmit);
+}
+
+async function handleNewProductSubmit(event) {
+  event.preventDefault();
+  const form = event.target;
+
+  const newProduct = {
+    name: form.elements["name"].value,
+    price: parseInt(form.elements["price"].value),
+    stock: form.elements["stock"].value,
+    categories: form.elements["category"].value.split(",")
+  }
+
+  await postNewProduct(newProduct);
+  event.target.parentElement.remove();
+  const products = await getInventory();
+  reloadInventory(products);
+  document.getElementById("searchInput").value = "";
+}
+
 async function main() {
   const products = await getInventory();
   const searchButton = document.getElementById("searchButton");
+  const newProductButton = document.getElementById("newProductButton");
+  const productsPageButton = document.getElementById("products-page");
+
   searchButton.addEventListener("click", handleSearchButton);
+  newProductButton.addEventListener("click", handleProductButton);
+  productsPageButton.addEventListener("click", () => {
+    window.location.href = "/";
+  })
 
   showInventory(products);
 }

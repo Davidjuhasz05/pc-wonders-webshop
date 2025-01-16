@@ -83,9 +83,14 @@ async function main() {
     displayProducts(products, productList);
 
     const shoppingCartButton = document.getElementById("shopping-cart");
+    const editorPageButton = document.getElementById("editor-page");
     
     shoppingCartButton.addEventListener("click", () => {
         window.location.href = "/shopping-cart";
+    });
+
+    editorPageButton.addEventListener("click", () => {
+        window.location.href = "/editor";
     });
 
     createFilter(products);
