@@ -19,7 +19,7 @@ function displayProducts(products, list) {
 
 function clearPreviousButtons() {
     const buttons = document.querySelectorAll('button');
-    buttons.forEach(button => { if(button.id !== "shopping-cart") button.remove() });
+    buttons.forEach(button => { if(button.id !== "shopping-cart" && button.id !== "editor-page") button.remove() });
 }
 
 async function handleClickedProduct(event, products) {
