@@ -83,9 +83,15 @@ async function main() {
     displayProducts(products, productList);
 
     const shoppingCartButton = document.getElementById("shopping-cart");
+    const editorPageButton = document.getElementById("editor-page");
     
     shoppingCartButton.addEventListener("click", () => {
         window.location.href = "/shopping-cart";
+    });
+
+    editorPageButton.addEventListener("click", () => {
+        document.getElementById("passwordInput").value === "admin" ? 
+            window.location.href = "/editor" : alert("Wrong password!");
     });
 
     createFilter(products);
