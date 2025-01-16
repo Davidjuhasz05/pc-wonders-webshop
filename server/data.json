@@ -2,7 +2,7 @@
   {
     "id": 0,
     "name": "AMD Ryzen 5 5600X",
-    "price": 125,
+    "price": 126,
     "stock": "In Stock",
     "categories": [
       "Hardware",
@@ -15,12 +15,8 @@
     "name": "Intel Core i5-14600K",
     "price": 225,
     "stock": "Out of Stock",
-    "categories": [
-      "Hardware",
-      "CPU",
-      "Intel"
-    ]
-  },
+    "categories": ["Hardware", "CPU", "Intel"]
+},
   {
     "id": 2,
     "name": "NVIDIA GeForce RTX 3060",
