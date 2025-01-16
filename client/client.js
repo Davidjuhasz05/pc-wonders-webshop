@@ -90,7 +90,8 @@ async function main() {
     });
 
     editorPageButton.addEventListener("click", () => {
-        window.location.href = "/editor";
+        document.getElementById("passwordInput").value === "admin" ? 
+            window.location.href = "/editor" : alert("Wrong password!");
     });
 
     createFilter(products);
