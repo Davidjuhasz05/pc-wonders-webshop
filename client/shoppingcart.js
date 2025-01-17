@@ -19,7 +19,7 @@ const createCheckoutForm = () => `
     <div id="shippingInfoFormDiv">
         <h2>Checkout Information:</h2>
         <form id="shippingInfoForm">
-            <h3>Personal Information:</h3>
+            <h3>Personal Information:</h3><br>
             <label for="fname">First name:</label>
             <input type="text" id="fname" name="fname"><br><br>
             <label for="mname">Middle name:</label>
@@ -28,7 +28,7 @@ const createCheckoutForm = () => `
             <input type="text" id="lname" name="lname"><br><br>
             <label for="email">Email:</label>
             <input type="text" id="email" name="email"><br><br>
-            <h3>Shipping Address: </h3>
+            <h3>Shipping Address: </h3><br>
             <label for="shippingCountry">Country:</label>
             <input type="text" id="shippingCountry" name="shippingCountry"><br><br>
             <label for="shippingZip">Zipcode:</label>
@@ -37,7 +37,7 @@ const createCheckoutForm = () => `
             <input type="text" id="shippingCity" name="shippingCity"><br><br>
             <label for="shippingAddress">Address:</label>
             <input type="text" id="shippingAddress" name="shippingAddress"><br><br>
-            <h3>Billing Address: </h3>
+            <h3>Billing Address: </h3><br>
             <label for="billingCountry">Country:</label>
             <input type="text" id="billingCountry" name="billingCountry"><br><br>
             <label for="billingZip">Zipcode:</label>
